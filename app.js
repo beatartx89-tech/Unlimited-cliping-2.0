@@ -89,12 +89,12 @@
   el.count.value = store.get('cs_count', '5');
 
   function syncChips() {
-    $$('.chips').forEach(group => {
+    $$('.chips[data-target]').forEach(group => {
       const input = $('#' + group.dataset.target);
       $$('button', group).forEach(b => b.classList.toggle('active', b.dataset.value === String(input.value)));
     });
   }
-  $$('.chips').forEach(group => {
+  $$('.chips[data-target]').forEach(group => {
     const input = $('#' + group.dataset.target);
     group.addEventListener('click', e => {
       const b = e.target.closest('button');
